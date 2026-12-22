@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<h1>{{ 'Edit opportunity' if opp else 'Post a new opportunity' }}</h1>
+<form class="form card" method="post">
+<label>Title<input name="title" required value="{{ opp.title if opp else '' }}"></label>
+<label>Description<textarea name="description" required rows="4">{{ opp.description if opp else '' }}</textarea></label>
+<label>Category<select name="category">{% for c in categories %}
+<option {% if opp and opp.category==c %}selected{% endif %}>{{c}}</option>{% endfor %}</select></label>
+<label>Required skills (comma separated)<input name="required_skills" value="{{ opp.required_skills if opp else '' }}" placeholder="Teaching, Communication"></label>
+<label>Date<input type="date" name="date" required value="{{ opp.date if opp else '' }}"></label>
+<label>Time<input name="time" value="{{ opp.time if opp else '' }}" placeholder="Morning 10 AM - 1 PM"></label>
+<label>Location<input name="location" value="{{ opp.location if opp else '' }}" placeholder="Ghaziabad / Online"></label>
+<label>Volunteers needed<input type="number" name="volunteers_needed" min="1" value="{{ opp.volunteers_needed if opp else 10 }}"></label>
+<button class="btn big">{{ 'Save changes' if opp else 'Publish opportunity' }}</button></form>{% endblock %}

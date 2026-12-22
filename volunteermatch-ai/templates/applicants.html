@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block content %}
+<h1>Applicants — {{ opp.title }}</h1><p class="muted">{{ opp.date }} · {{ opp.location }} ·
+sorted by AI match score</p>
+{% if applicants %}{% for a in applicants %}<div class="card applicant">
+<div><h3>{{ a.name }} <span class="score">{{ a.score }}% match</span></h3>
+<p class="muted">{{ a.email }} · 📍 {{ a.location }} · {{ a.experience_years }} yr experience</p>
+<p><strong>Skills:</strong> {{ a.skills or '—' }} · <strong>Interests:</strong> {{ a.interests or '—' }}</p>
+<p><strong>Free:</strong> {{ a.availability_days or '—' }} ({{ a.availability_time }})</p>
+<ul class="reasons">{% for r in a.reasons %}<li>✓ {{ r }}</li>{% endfor %}</ul>
+<p>Status: <span class="status">{{ a.status }}</span></p></div>
+<div class="row-btns">
+<form method="post" action="{{ url_for('decide_application', app_id=a.application_id, action='accept') }}">
+<button class="btn small">Accept</button></form>
+<form method="post" action="{{ url_for('decide_application', app_id=a.application_id, action='reject') }}">
+<button class="btn small danger">Reject</button></form></div>
+{% if a.status=='accepted' %}<form class="task-form" method="post"
+action="{{ url_for('assign_task', opp_id=opp.id) }}">
+<input type="hidden" name="volunteer_id" value="{{ a.id }}">
+<input name="title" placeholder="Assign a task…" required><button class="btn small">Assign task</button></form>{% endif %}
+</div>{% endfor %}{% else %}<p class="empty">No applicants yet.</p>{% endif %}{% endblock %}

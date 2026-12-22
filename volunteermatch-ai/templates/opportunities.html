@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}{{ heading }} · VolunteerMatch AI{% endblock %}
+{% block content %}<h1>{{ heading }}</h1>
+<form class="filters" method="get">
+<input name="q" value="{{ q }}" placeholder="Search title, skill…">
+<select name="category"><option value="">All categories</option>
+{% for c in categories %}<option {% if c==category %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+<input name="location" value="{{ location }}" placeholder="City">
+<button class="btn">Search</button></form>
+{% from "_card.html" import opp_card %}
+{% if opps %}<div class="grid">{% for opp in opps %}{{ opp_card(opp) }}{% endfor %}</div>
+{% else %}<p class="empty">No opportunities found. Try different filters.</p>{% endif %}
+{% endblock %}

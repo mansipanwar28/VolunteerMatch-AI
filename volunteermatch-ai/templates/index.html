@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><h1>Find volunteering that <span>fits you</span>.</h1>
+<p>VolunteerMatch AI matches your skills, interests, availability and experience with NGO
+community-service opportunities — with a compatibility score and a clear explanation for every match.</p>
+<div class="hero-btns"><a class="btn big" href="{{ url_for('signup') }}">Join as Volunteer</a>
+<a class="btn big ghost" href="{{ url_for('opportunities') }}">Browse Opportunities</a></div>
+<div class="stats">
+<div><strong>{{ stats.opportunities }}</strong><span>Opportunities</span></div>
+<div><strong>{{ stats.volunteers }}</strong><span>Volunteers</span></div>
+<div><strong>{{ stats.ngos }}</strong><span>NGOs</span></div>
+<div><strong>{{ stats.matches }}</strong><span>Successful Matches</span></div></div></section>
+<section class="how"><h2>How it works</h2><div class="grid3">
+<div class="card"><h3>1. Build your profile</h3><p>Add skills, interests, free days and experience.</p></div>
+<div class="card"><h3>2. AI matching</h3><p>Every opportunity gets a % compatibility score with reasons.</p></div>
+<div class="card"><h3>3. Join & track</h3><p>Apply, get accepted, follow your schedule and tasks, give feedback.</p></div>
+</div></section>
+<h2>Featured Opportunities</h2>
+{% from "_card.html" import opp_card %}
+<div class="grid">{% for opp in featured %}{{ opp_card(opp) }}{% endfor %}</div>
+{% endblock %}

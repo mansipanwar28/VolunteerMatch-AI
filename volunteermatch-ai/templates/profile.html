@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}My Profile{% endblock %}{% block content %}
+<h1>My Profile</h1><form class="form card" method="post">
+<label>Full name<input name="name" value="{{ profile.name }}"></label>
+{% if profile.role=='ngo' %}<label>Organisation name<input name="org_name" value="{{ profile.org_name }}"></label>{% endif %}
+{% if profile.role=='volunteer' %}
+<label>Skills (comma separated)<input name="skills" value="{{ profile.skills }}" placeholder="Teaching, Communication, Coding"></label>
+<label>Interests (comma separated)<input name="interests" value="{{ profile.interests }}" placeholder="Education, Environment"></label>
+<fieldset><legend>Availability — free days</legend>
+{% for d in days %}<label class="check"><input type="checkbox" name="availability_days" value="{{d}}"
+{% if d in profile.availability_days %}checked{% endif %}> {{d}}</label>{% endfor %}</fieldset>
+<label>Preferred time<select name="availability_time">
+{% for t in ['Any','Morning','Afternoon','Evening'] %}<option {% if profile.availability_time==t %}selected{% endif %}>{{t}}</option>{% endfor %}</select></label>
+<label>Experience (years)<input type="number" name="experience_years" min="0" value="{{ profile.experience_years }}"></label>
+<label>Preferences<input name="preferences" value="{{ profile.preferences }}" placeholder="Weekend drives near home"></label>
+{% endif %}
+<label>City / Location<input name="location" value="{{ profile.location }}"></label>
+<label>About me<textarea name="bio">{{ profile.bio }}</textarea></label>
+<button class="btn big">Save profile</button></form>{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block title %}{{ opp.title }} · VolunteerMatch AI{% endblock %}
+{% block content %}<article class="detail">
+<span class="badge">{{ opp.category }}</span>
+{% if score is not none %}<span class="score big-score">{{ score }}% AI match for you</span>{% endif %}
+<h1>{{ opp.title }}</h1>
+<p class="muted">by <strong>{{ opp.org_name or opp.ngo_name }}</strong> · 📍 {{ opp.location }}</p>
+<p>🗓 <strong>{{ opp.date }}</strong> · {{ opp.time }} · 👥 {{ opp.accepted_count }}/{{ opp.volunteers_needed }} joined</p>
+<p>{{ opp.description }}</p>
+{% if opp.required_skills %}<p><strong>Required skills:</strong> {{ opp.required_skills }}</p>{% endif %}
+{% if reasons %}<div class="match-box"><h3>Why this match?</h3>
+<ul>{% for r in reasons %}<li>✓ {{ r }}</li>{% endfor %}</ul></div>{% endif %}
+{% if user and user.role=='volunteer' %}
+  {% if application %}<p class="status">Your application: <strong>{{ application.status }}</strong></p>
+  <form method="post" action="{{ url_for('withdraw', opp_id=opp.id) }}">
+  <button class="btn danger">Withdraw application</button></form>
+  <form class="feedback" method="post" action="{{ url_for('give_feedback', opp_id=opp.id) }}">
+  <h3>Give feedback</h3><label>Rating
+  <select name="rating">{% for i in range(5,0,-1) %}<option value="{{i}}">{{i}} ★</option>{% endfor %}</select></label>
+  <textarea name="comment" placeholder="How was your experience?"></textarea>
+  <button class="btn">Submit feedback</button></form>
+  {% else %}<form method="post" action="{{ url_for('apply', opp_id=opp.id) }}">
+  <button class="btn big">Apply / Join</button></form>{% endif %}
+{% elif not user %}<p><a class="btn big" href="{{ url_for('signup') }}">Sign up to apply</a></p>
+{% elif user.id==opp.ngo_id %}<p><a class="btn" href="{{ url_for('applicants', opp_id=opp.id) }}">View applicants</a>
+<a class="btn ghost" href="{{ url_for('edit_opportunity', opp_id=opp.id) }}">Edit</a></p>{% endif %}
+{% if feedback %}<h3>Volunteer feedback</h3>{% for f in feedback %}
+<div class="card"><strong>{{ f.name }}</strong> · {{ f.rating }} ★<p>{{ f.comment }}</p></div>{% endfor %}{% endif %}
+</article>{% endblock %}

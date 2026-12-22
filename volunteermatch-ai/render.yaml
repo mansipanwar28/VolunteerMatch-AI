@@ -1,0 +1,16 @@
+# Render free-tier deployment for VolunteerMatch AI.
+# Render dashboard -> New -> Blueprint -> select this repo, or create a
+# Web Service manually with the build/start commands below.
+services:
+  - type: web
+    name: volunteermatch-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.3"
+      - key: SECRET_KEY
+        generateValue: true

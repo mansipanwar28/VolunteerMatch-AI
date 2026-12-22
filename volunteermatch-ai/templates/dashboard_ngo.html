@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<h1>{{ user.org_name or user.name }} — NGO Dashboard</h1>
+<p><a class="btn big" href="{{ url_for('new_opportunity') }}">+ Post new opportunity</a></p>
+<h2>My opportunities</h2>{% if opps %}<table><tr><th>Title</th><th>Date</th><th>Joined</th><th>Applicants</th><th></th></tr>
+{% for o in opps %}<tr><td><a href="{{ url_for('opportunity_detail', opp_id=o.id) }}">{{ o.title }}</a></td>
+<td>{{ o.date }}</td><td>{{ o.accepted_count }}/{{ o.volunteers_needed }}</td>
+<td>{{ o.applicants }}{% if o.pending %} ({{ o.pending }} pending){% endif %}</td>
+<td class="row-btns"><a class="btn small" href="{{ url_for('applicants', opp_id=o.id) }}">Applicants</a>
+<a class="btn small ghost" href="{{ url_for('edit_opportunity', opp_id=o.id) }}">Edit</a>
+<form method="post" action="{{ url_for('delete_opportunity', opp_id=o.id) }}" onsubmit="return confirm('Delete this opportunity?')">
+<button class="btn small danger">Delete</button></form></td></tr>{% endfor %}</table>
+{% else %}<p class="empty">No opportunities yet. Post your first one!</p>{% endif %}
+<h2>Recent feedback</h2>{% for f in feedback %}<div class="card"><strong>{{ f.name }}</strong>
+rated {{ f.rating }} ★ for “{{ f.title }}”<p>{{ f.comment }}</p></div>
+{% else %}<p class="empty">No feedback received yet.</p>{% endfor %}{% endblock %}

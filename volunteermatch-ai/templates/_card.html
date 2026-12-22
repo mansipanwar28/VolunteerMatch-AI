@@ -1,0 +1,13 @@
+{% macro opp_card(opp) %}
+<article class="card">
+ <div class="card-top"><span class="badge">{{ opp.category }}</span>
+ {% if opp.score is not none %}<span class="score" title="AI compatibility score">{{ opp.score }}% match</span>{% endif %}</div>
+ <h3><a href="{{ url_for('opportunity_detail', opp_id=opp.id) }}">{{ opp.title }}</a></h3>
+ <p class="muted">{{ opp.org_name or opp.ngo_name }} · 📍 {{ opp.location }}</p>
+ <p>🗓 {{ opp.date }} · {{ opp.time }}</p>
+ <p class="desc">{{ opp.description[:130] }}{% if opp.description|length>130 %}…{% endif %}</p>
+ {% if opp.required_skills %}<p class="skills">Skills: {{ opp.required_skills }}</p>{% endif %}
+ <p class="muted">{{ opp.accepted_count }}/{{ opp.volunteers_needed }} volunteers joined</p>
+ {% if opp.reasons %}<ul class="reasons">{% for r in opp.reasons[:3] %}<li>✓ {{ r }}</li>{% endfor %}</ul>{% endif %}
+ <a class="btn" href="{{ url_for('opportunity_detail', opp_id=opp.id) }}">View & Apply</a>
+</article>{% endmacro %}

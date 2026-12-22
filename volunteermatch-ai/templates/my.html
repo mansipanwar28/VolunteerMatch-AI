@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}<h1>My Schedule</h1>
+{% if schedule %}<table><tr><th>Opportunity</th><th>NGO</th><th>Date</th><th>Time</th><th>Location</th></tr>
+{% for s in schedule %}<tr><td><a href="{{ url_for('opportunity_detail', opp_id=s.id) }}">{{ s.title }}</a></td>
+<td>{{ s.org_name }}</td><td>{{ s.date }}</td><td>{{ s.time }}</td><td>{{ s.location }}</td></tr>{% endfor %}</table>
+{% else %}<p class="empty">No accepted upcoming volunteering yet. Apply from recommendations!</p>{% endif %}
+<h2>My Tasks</h2>{% if tasks %}{% for t in tasks %}<div class="card task">
+<form method="post" action="{{ url_for('toggle_task', task_id=t.id) }}">
+<button class="tick {{ 'done' if t.done }}">{{ '✓' if t.done else '○' }}</button></form>
+<span class="{{ 'strike' if t.done }}"><strong>{{ t.title }}</strong> — {{ t.opp_title }}</span></div>{% endfor %}
+{% else %}<p class="empty">Tasks appear here after an NGO accepts you.</p>{% endif %}
+<h2>Participation History</h2>{% if history %}<table><tr><th>Opportunity</th><th>Date</th><th>Status</th><th>Your rating</th></tr>
+{% for h in history %}<tr><td>{{ h.title }}</td><td>{{ h.date }}</td><td>{{ h.status }}</td>
+<td>{{ (h.rating|string + ' ★') if h.rating else '—' }}</td></tr>{% endfor %}</table>
+{% else %}<p class="empty">Your past volunteering will show here.</p>{% endif %}{% endblock %}

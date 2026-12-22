@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h1>Hello, {{ user.name }} 👋</h1>
+<p class="muted">Skills: {{ user.skills or '— add skills in your profile for better matches' }}</p>
+<h2>Recommended for you</h2>{% from "_card.html" import opp_card %}
+<div class="grid">{% for opp in recommendations %}{{ opp_card(opp) }}{% else %}
+<p class="empty">No new recommendations right now.</p>{% endfor %}</div>
+<h2>My applications</h2>{% if my_apps %}<table><tr><th>Opportunity</th><th>NGO</th><th>Date</th><th>Status</th></tr>
+{% for a in my_apps %}<tr><td><a href="{{ url_for('opportunity_detail', opp_id=a.id) }}">{{ a.title }}</a></td>
+<td>{{ a.org_name }}</td><td>{{ a.date }}</td><td><span class="status">{{ a.status }}</span></td></tr>{% endfor %}</table>
+{% else %}<p class="empty">You have not applied anywhere yet.</p>{% endif %}{% endblock %}
